@@ -752,7 +752,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UIManager
   promptManager: {fileID: 947120615}
-  panelWidth: 380
+  font: {fileID: 12800000, guid: f759a7fa429f747eca79f898e779b8fb, type: 3}
+  panelWidth: 430
   lineHeight: 52
   padding: 24
   fontSize: 30
@@ -825,8 +826,8 @@ MonoBehaviour:
   - name: NewMiracle
     prompt: {fileID: 4900000, guid: 6ebaff2b6252d4721ab578042c51a8fa, type: 3}
     music: {fileID: 8300000, guid: 76f4a3a46eb2744d4a85d4526ec0158c, type: 3}
-    bpm: 24
-    firstBeatOffset: 10
+    bpm: 23.84
+    firstBeatOffset: 9.46
 --- !u!4 &1483219109
 Transform:
   m_ObjectHideFlags: 0

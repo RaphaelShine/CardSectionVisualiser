@@ -7,6 +7,8 @@ using UnityEngine.UI;
 public class UIManager : MonoBehaviour
 {
     [SerializeField] private PromptManager promptManager;
+    // 한글이 들어 있는 폰트(Fonts/NanumSquareB.otf). 웹 빌드에는 OS 폰트 대체가 없어 내장 폰트로는 한글이 보이지 않는다
+    [SerializeField] private Font font;
     // CanvasScaler 기준 해상도(1920x1080)에서의 크기
     [SerializeField] private float panelWidth = 380f;
     [SerializeField] private float lineHeight = 52f;
@@ -33,7 +35,6 @@ public class UIManager : MonoBehaviour
 
     // 가사가 있는 줄만. [ ]가 빈 줄은 넣지 않는다
     private readonly List<LyricLine> lines = new List<LyricLine>();
-    private Font font;
     private RectTransform canvas;
     private RectTransform panel;
     private RectTransform content;
@@ -50,8 +51,11 @@ public class UIManager : MonoBehaviour
     // GameManager가 Start에서 곡 선택 화면을 띄우므로 Awake에서 만든다
     private void Awake()
     {
-        // LegacyRuntime.ttf는 OS 폰트로 대체해 그리므로 한글도 보인다
-        font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+        if (font == null)
+        {
+            Debug.LogWarning("[UIManager] Font is not assigned. Korean text may not render in Web builds.");
+            font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+        }
         BuildCanvas();
         BuildPanel();
         // 가사는 곡을 고른 뒤에 띄운다

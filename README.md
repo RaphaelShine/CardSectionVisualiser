@@ -58,6 +58,8 @@
 ```
 Assets/
 ├─ AddressableAssetsData/
+├─ Fonts/
+│  └─ NanumSquareB.otf         // UI 한글 폰트. 웹 빌드에는 OS 폰트가 없어 직접 넣는다
 ├─ Masses/
 │  ├─ Animations/
 │  ├─ Animators/
@@ -94,3 +96,10 @@ Assets/
 │  └─ etc...
 └─ InputSystem_Actions.inputactions
 ```
+
+## Credits
+### 나눔스퀘어 (NanumSquare)
+- 파일: `Assets/Fonts/NanumSquareB.otf` (나눔스퀘어 Bold)
+- 용도: 곡 선택 화면과 가사 목록의 한글 표시
+- Copyright © 2016 NAVER Corporation. All rights reserved. Font designed by Sandoll Communications Inc.
+- 라이선스: [SIL Open Font License 1.1](https://openfontlicense.org)

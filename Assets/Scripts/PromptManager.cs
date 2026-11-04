@@ -151,6 +151,8 @@ public class PromptManager : MonoBehaviour
                 return new ChainCommand(prompt.cardNums[0], 0, 0, 1, true);
             case CommandType.밑에서위로천천히쫘르륵:
                 return new ChainCommand(prompt.cardNums[0], 0, 0, 2, true);
+            case CommandType.밑에서위로빠르게쫘르륵:
+                return new ChainCommand(prompt.cardNums[0], 0, 0, 0.5f, true);
             case CommandType.카드박수:
                 return new ClapCommand(prompt.cardNums[0], 0, 0);
             case CommandType.꺾기:
@@ -163,6 +165,10 @@ public class PromptManager : MonoBehaviour
                 return new OffbeatCommand(prompt.cardNums[0], 0, 0, 0.25f);
             case CommandType.카드전체쫘라락넘기기:
                 return new FlipCommand(prompt.cardNums[0],0,0,2);
+            case CommandType.인사:
+                return new Command(prompt.cardNums[0], 0, 0);
+            case CommandType.수어:
+                return new Command(prompt.cardNums[0], 0, 0);
 
             default:
                 Debug.LogWarning($"[PromptManager] Line {prompt.lineNumber}: {{{commandType}}} is not connected to a Command yet. Falling back to a plain Command.");

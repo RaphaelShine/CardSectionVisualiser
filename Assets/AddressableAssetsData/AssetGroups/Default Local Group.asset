@@ -27,6 +27,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - Scenes
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0b965ff7b21b74fc08e3d9f9b3858361
+    m_Address: "Assets/Masses/Cards/LookOutTheWindow/\u110C\u1173\u11AF\u1100\u1165\u11B8\u1100\u1166.png"
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Scenes
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 16cd82d53840040928503a0918e4b0e2
     m_Address: "Assets/Masses/Cards/NewMiracle/\u1112\u1161\u1102\u1173\u11AF.png"
     m_ReadOnly: 0
@@ -39,8 +45,8 @@ MonoBehaviour:
     m_SerializedLabels:
     - Scenes
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 2e42f238f4e13459aa992e12115615f7
-    m_Address: "Assets/Masses/Cards/LookOutTheWindow/\u110B\u1161\u11B7\u1112\u1173\u11A8.png"
+  - m_GUID: 38058ae3975374802b0a4ec137a62f04
+    m_Address: "Assets/Masses/Cards/LookOutTheWindow/\u1109\u1161\u1105\u1161\u110C\u1175\u1100\u1175.png"
     m_ReadOnly: 0
     m_SerializedLabels:
     - Scenes
@@ -53,12 +59,6 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 40aadda975f1e44f9912380026c643dd
     m_Address: "Assets/Masses/Cards/NewMiracle/\u110B\u116A\u11BC\u1100\u116A\u11AB.png"
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - Scenes
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 449a466c355ab4c308fae8980adf7819
-    m_Address: "Assets/Masses/Cards/LookOutTheWindow/\u1102\u1169\u110B\u1173\u11AF\u1109\u1162\u110A\u1161\u11A8.jpg"
     m_ReadOnly: 0
     m_SerializedLabels:
     - Scenes
@@ -101,6 +101,12 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 724b6c41a8a0a41a598483213ae6df77
     m_Address: "Assets/Masses/Cards/NewMiracle/\u1100\u1169\u1106\u1175\u11AB.png"
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Scenes
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 748b7f4ddee1b4c1eb245e657a29e74b
+    m_Address: "Assets/Masses/Cards/LookOutTheWindow/\u1107\u1161\u11B7\u1100\u1165\u1105\u1175.jpg"
     m_ReadOnly: 0
     m_SerializedLabels:
     - Scenes
@@ -170,14 +176,14 @@ MonoBehaviour:
     m_SerializedLabels:
     - Scenes
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: c3cfa94d98b0a40b29d1fb8752009260
-    m_Address: "Assets/Masses/Cards/NewMiracle/\u1106\u1161\u110C\u1175\u1106\u1161\u11A8\u110C\u1161\u11BC.png"
+  - m_GUID: d11475c4c6185472783d6c3ea9ef8aea
+    m_Address: "Assets/Masses/Cards/NewMiracle/\u1111\u1169\u1103\u1169\u110C\u116E.png"
     m_ReadOnly: 0
     m_SerializedLabels:
     - Scenes
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: d11475c4c6185472783d6c3ea9ef8aea
-    m_Address: "Assets/Masses/Cards/NewMiracle/\u1111\u1169\u1103\u1169\u110C\u116E.png"
+  - m_GUID: df0dfcf6bea3d49208da25bf8e47a096
+    m_Address: "Assets/Masses/Cards/LookOutTheWindow/\u1107\u1161\u11B7\u110A\u1165\u11AF\u1106\u1162.jpg"
     m_ReadOnly: 0
     m_SerializedLabels:
     - Scenes
@@ -190,12 +196,6 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: f990ea43e819a4b49a7bdc23fb4c3a76
     m_Address: "Assets/Masses/Cards/NewMiracle/\u1101\u1169\u11BE\u110B\u1167\u1105\u1165\u1100\u1162.jpg"
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - Scenes
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: fd94c72bfcc2643269716e6b74ffe5b0
-    m_Address: "Assets/Masses/Cards/LookOutTheWindow/\u1102\u1169\u110B\u1173\u11AF\u110B\u1165\u11AF\u1100\u116E\u11AF.jpg"
     m_ReadOnly: 0
     m_SerializedLabels:
     - Scenes
