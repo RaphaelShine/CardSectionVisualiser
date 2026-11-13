@@ -14,6 +14,7 @@ public class DivisionManager : MonoBehaviour
     [SerializeField] private AssetLabelReference cardLabel;
 
     private AsyncOperationHandle<IList<Sprite>> loadHandle;
+    private AsyncOperationHandle<IList<IResourceLocation>> locationHandle;
     private readonly List<Sprite> createdSprites = new List<Sprite>();
 
     public bool IsDivided { get; private set; }
@@ -30,7 +31,7 @@ public class DivisionManager : MonoBehaviour
     {
         // 모든 곡의 카드에 같은 label이 붙어 있고 곡마다 같은 이름(주님말씀)도 있으므로
         // 주소(Assets/Masses/Cards/곡/장면.png)로 고른 곡의 폴더에 있는 카드만 고른다
-        AsyncOperationHandle<IList<IResourceLocation>> locationHandle = Addressables.LoadResourceLocationsAsync(cardLabel, typeof(Sprite));
+        locationHandle = Addressables.LoadResourceLocationsAsync(cardLabel, typeof(Sprite));
         yield return locationHandle;
 
         if (locationHandle.Status != AsyncOperationStatus.Succeeded)
@@ -119,8 +120,13 @@ public class DivisionManager : MonoBehaviour
         return cards;
     }
 
-    private void OnDestroy()
+    // 나눈 조각과 불러온 이미지를 모두 내려놓는다. 곡 선택으로 돌아갈 때 부르면 다른 곡으로 다시 Divide할 수 있다
+    public void Release()
     {
+        // 불러오는 중이었으면 그만둔다
+        StopAllCoroutines();
+        IsDivided = false;
+
         foreach (Sprite sprite in createdSprites)
             Destroy(sprite);
         createdSprites.Clear();
@@ -128,7 +134,13 @@ public class DivisionManager : MonoBehaviour
         if (cardSprites != null)
             cardSprites.Clear();
 
+        if (locationHandle.IsValid())
+            Addressables.Release(locationHandle);
+        locationHandle = default;
         if (loadHandle.IsValid())
             loadHandle.Release();
+        loadHandle = default;
     }
+
+    private void OnDestroy() => Release();
 }

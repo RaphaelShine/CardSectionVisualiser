@@ -821,8 +821,8 @@ MonoBehaviour:
   - name: LookOutTheWindow
     prompt: {fileID: 4900000, guid: e875608fc2f894fdf90ad65efb1412d9, type: 3}
     music: {fileID: 8300000, guid: cb81cf51e2e374df0a8427d9d6b90f48, type: 3}
-    bpm: 32.2
-    firstBeatOffset: 19
+    bpm: 32.05
+    firstBeatOffset: 19.1
   - name: NewMiracle
     prompt: {fileID: 4900000, guid: 6ebaff2b6252d4721ab578042c51a8fa, type: 3}
     music: {fileID: 8300000, guid: 76f4a3a46eb2744d4a85d4526ec0158c, type: 3}

@@ -7,6 +7,8 @@
 - 줄마다 다른 자세 (윗줄 서기, 가운데 줄 무릎 꿇기, 아랫줄 앉기)
 - 노래 재생 위치를 기준으로 박을 세어, 박마다 프롬프트 텍스트의 한 줄을 실행
 - 화면 왼쪽 가사를 눌러 그 시점으로 이동, 휠로 가사 목록 스크롤
+- 방향키 좌우(또는 A, D)로 카메라를 좌우 50도까지 회전
+- 재생 중 오른쪽 위 `곡 선택` 버튼(또는 Esc)으로 곡 선택 화면으로 돌아가기
 - 카드 동작은 텍스트파일에 `(장면) [가사] {Command}`로 적기만 하면 되도록 설계
 
 ## 실행 흐름
@@ -38,19 +40,22 @@
 - `( )` : 장면 이름. `/`로 여러 개. 비어 있으면 카드를 바꾸지 않는다
 - `[ ]` : 가사. 그대로 화면에 표시. 비어 있으면 가사 목록에 넣지 않는다
 - `{ }` : Command 이름. 띄어쓰기는 무시한다. 비우거나 생략하면 모든 카드를 첫 장면으로 바꾼다
-- `(접기)`는 그림 대신 카드를 보이지 않게 한다
+- `(접기)`는 그림 대신 카드를 보이지 않게 하고, Child는 팔을 내려 차렷한다
 
 | Command | 동작 |
 |---|---|
 | (없음) | 모든 카드를 첫 장면으로 |
 | 격자로점멸 | 두 장면을 체크무늬로 번갈아 점멸 |
 | 첫줄 / 둘쨋줄 / 셋쨋줄 | 해당 줄만 바꾸기 |
-| 위에서밑으로(천천히)쫘르륵 | 윗줄부터 차례로 바꾸기 |
-| 밑에서위로(천천히)쫘르륵 | 아랫줄부터 차례로 바꾸기 |
+| 둘쨋줄셋쨋줄 | 둘째, 셋째 줄만 함께 바꾸기 |
+| 윗줄부터한줄씩펼친다 (천천히 / 빠르게) | 윗줄부터 한 줄씩 차례로 바꾸기 (1박, 천천히 2박, 빠르게 0.5박) |
+| 밑에서위로펼친다 (천천히 / 빠르게) | 아랫줄부터 한 줄씩 차례로 바꾸기 (1박, 천천히 2박, 빠르게 0.5박) |
 | 둘쨋줄가사 / 셋쨋줄가사 | 해당 줄은 두 번째 장면을 왼쪽부터 차례로, 나머지 줄은 첫 장면 |
 | 두박에 | 0.25박 늦게 바꾸기 |
 | 카드전체쫘라락넘기기 | 2박 동안 0번 장면부터 첫 장면 직전까지 차례로 넘기기 |
-| 카드박수, 수어 | 아직 전용 동작 없음 (첫 장면으로 바꾸기) |
+| 카드박수 | 카드를 바꾸고 박수 |
+| 꺾기 | 카드를 바꾸고 상체를 한 번 꺾었다 펴기. 꺾으면서 팔을 내려 차렷으로 끝난다 (`(접기)`와 함께 쓴다) |
+| 인사, 수어 | 아직 전용 동작 없음 (첫 장면으로 바꾸기) |
 
 새 Command는 `Command.cs`에 클래스를 만들고 `PromptManager.CreateCommand`의 `switch`에 연결한다.
 
@@ -63,7 +68,7 @@ Assets/
 ├─ Masses/
 │  ├─ Animations/
 │  ├─ Animators/
-│  │  └─ ChildAnimator.controller // Body 레이어(Pose_*), Card 레이어(Card_Pose_*)
+│  │  └─ ChildAnimator.controller // Body(Pose_*), Card(Card_Pose_*), Attention(차렷), UpperBody(박수·꺾기) 레이어
 │  ├─ Cards/
 │  │  └─ <곡 이름>/            // 곡마다 Card로 쓸 Sprites. 파일 이름 = CardName
 │  ├─ Models/
@@ -85,13 +90,14 @@ Assets/
 │  ├─ CommandManager.cs        // Command의 row, col로 대상 ChildBehavior를 골라 실행, 코루틴 실행·정지
 │  ├─ DivisionManager.cs       // 고른 곡의 Masses/Cards/ 이미지를 Addressables로 불러와 3 by 4로 나누어 CardSprites.asset에 저장
 │  ├─ GameManager.cs           // 곡 선택, 준비되면 재생, 박마다 OnScene으로 Prompt -> Command 실행, 시점 이동
-│  ├─ InputManager.cs          // 마우스·터치로 곡 버튼, 가사 누르기. 휠로 가사 스크롤
+│  ├─ InputManager.cs          // 마우스·터치로 곡 버튼, 가사, 곡 선택 버튼 누르기. 휠로 가사 스크롤, 키보드로 카메라 회전
 │  ├─ Metronome.cs             // 노래 재생 위치로 박을 세어 OnBeat 발생. 시점 이동, 재생 속도
 │  ├─ Prompt.cs                // 프롬프트 한 줄. CardName, CommandType enum
 │  ├─ PromptManager.cs         // 텍스트 읽고 박에 맞는 Prompt를 Command로 변환
 │  ├─ Song.cs                  // 곡 하나의 이름, 프롬프트, 노래, bpm, 첫 박 위치
+│  ├─ StageLook.cs             // 화면 분위기. 시작할 때 Main Camera에 스스로 붙어 배경 그라데이션, 조명, 후처리, Child 색, 카메라 구도를 잡는다
 │  ├─ SummonManager.cs         // Models/CardChild를 3 by 4 격자로 소환, 자세에 맞춰 줄 높이 쌓기, ChildBehavior 목록 제공
-│  └─ UIManager.cs             // 곡 선택 화면, 화면 왼쪽 가사 목록과 현재 박 강조
+│  └─ UIManager.cs             // 곡 선택 화면, 화면 왼쪽 가사 목록과 현재 박 강조, 아래쪽 진행 막대
 ├─ Settings/
 │  └─ etc...
 └─ InputSystem_Actions.inputactions

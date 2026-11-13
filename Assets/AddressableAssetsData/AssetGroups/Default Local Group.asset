@@ -45,14 +45,20 @@ MonoBehaviour:
     m_SerializedLabels:
     - Scenes
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 324b90cdbf18c4cbcad1babe96e1d184
+    m_Address: "Assets/Masses/Cards/LookOutTheWindow/\u1102\u116E\u11AB\u1107\u1161\u11B7\u110E\u1161\u11BC\u1106\u116E\u11AB.jpg"
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Scenes
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 38058ae3975374802b0a4ec137a62f04
     m_Address: "Assets/Masses/Cards/LookOutTheWindow/\u1109\u1161\u1105\u1161\u110C\u1175\u1100\u1175.png"
     m_ReadOnly: 0
     m_SerializedLabels:
     - Scenes
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 3929292b088d7415a8fa37810928ea46
-    m_Address: "Assets/Masses/Cards/NewMiracle/\u110B\u1168\u1109\u116E\u1102\u1175\u11B7.jpg"
+  - m_GUID: 3a0d34fb42f9e4f3b8534cfc516ec45f
+    m_Address: "Assets/Masses/Cards/LookOutTheWindow/\u1102\u1169\u110B\u1173\u11AF\u110B\u1165\u11AF\u1100\u116E\u11AF.jpg"
     m_ReadOnly: 0
     m_SerializedLabels:
     - Scenes
@@ -69,8 +75,8 @@ MonoBehaviour:
     m_SerializedLabels:
     - Scenes
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 5015aaeaf064d4e519a56f10a8c8d82d
-    m_Address: "Assets/Masses/Cards/NewMiracle/\u1106\u1161\u1105\u1175\u110B\u1161\u110B\u1168\u1109\u116E.png"
+  - m_GUID: 527b4c6fc2f6145c0b8c3520a1f3f002
+    m_Address: "Assets/Masses/Cards/LookOutTheWindow/\u1102\u116E\u11AB\u110B\u1161\u11AB\u110A\u1161\u110B\u116E\u11B7.jpg"
     m_ReadOnly: 0
     m_SerializedLabels:
     - Scenes
@@ -81,20 +87,14 @@ MonoBehaviour:
     m_SerializedLabels:
     - Scenes
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 5997ecb3242464aa98cf702ee72b7677
-    m_Address: "Assets/Masses/Cards/LookOutTheWindow/\u1102\u116E\u11AB\u1109\u116E\u11C1.png"
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - Scenes
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 6123defa0f68a4317bfad4bb44525e45
-    m_Address: "Assets/Masses/Cards/LookOutTheWindow/\u110E\u1161\u11BC\u1106\u116E\u11AB.png"
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - Scenes
-    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 69478d8fdb3cd44c6a54b2210b27c041
     m_Address: "Assets/Masses/Cards/NewMiracle/\u110B\u1161\u110C\u1175\u11A8.png"
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Scenes
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6c8330bb0f6524e6fb8e70d2efe8fed2
+    m_Address: "Assets/Masses/Cards/LookOutTheWindow/\u110E\u1161\u11BC\u1106\u116E\u11AB.jpg"
     m_ReadOnly: 0
     m_SerializedLabels:
     - Scenes
@@ -122,8 +122,20 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8b2737a12ea99405081644641a5f90e4
+    m_Address: "Assets/Masses/Cards/NewMiracle/\u110B\u1168\u1109\u116E\u1102\u1175\u11B7.jpeg"
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Scenes
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 8f4712d5478e5416083113de1dd08965
     m_Address: "Assets/Masses/Cards/NewMiracle/\u1101\u1169\u11BE\u1107\u1169\u11BC\u110B\u1169\u1105\u1175.png"
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Scenes
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9066f3ff7a6564422925bb138e894fad
+    m_Address: "Assets/Masses/Cards/LookOutTheWindow/\u1107\u1161\u11B7\u110E\u1161\u11BC\u1106\u116E\u11AB.jpg"
     m_ReadOnly: 0
     m_SerializedLabels:
     - Scenes
@@ -152,20 +164,8 @@ MonoBehaviour:
     m_SerializedLabels:
     - Scenes
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: a305b328bf9a74fab86d5b8a45620cff
-    m_Address: "Assets/Masses/Cards/LookOutTheWindow/\u1110\u1173\u1105\u1175.png"
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - Scenes
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: a779f4b9b31944979b4be6ca3d1a97a6
-    m_Address: "Assets/Masses/Cards/LookOutTheWindow/\u1109\u116E\u11C1.png"
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - Scenes
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: b35c026d759ad4259a46f99a4ce0e7b2
-    m_Address: "Assets/Masses/Cards/LookOutTheWindow/\u1102\u116E\u11AB\u110E\u1161\u11BC\u1106\u116E\u11AB.png"
+  - m_GUID: ab283f07efeb0421983fb59e72c10511
+    m_Address: "Assets/Masses/Cards/LookOutTheWindow/\u1110\u1173\u1105\u1175.jpg"
     m_ReadOnly: 0
     m_SerializedLabels:
     - Scenes
@@ -176,14 +176,32 @@ MonoBehaviour:
     m_SerializedLabels:
     - Scenes
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: cc67111a6e0ee4f3084c50e4e1c751c7
+    m_Address: "Assets/Masses/Cards/NewMiracle/\u1106\u1161\u1105\u1175\u110B\u1161\u110B\u1168\u1109\u116E.jpg"
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Scenes
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: d11475c4c6185472783d6c3ea9ef8aea
     m_Address: "Assets/Masses/Cards/NewMiracle/\u1111\u1169\u1103\u1169\u110C\u116E.png"
     m_ReadOnly: 0
     m_SerializedLabels:
     - Scenes
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d7d3c14808f134a808930c882b68fd47
+    m_Address: "Assets/Masses/Cards/LookOutTheWindow/\u1102\u116E\u11AB\u110E\u1161\u11BC\u1106\u116E\u11AB.jpg"
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Scenes
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: df0dfcf6bea3d49208da25bf8e47a096
     m_Address: "Assets/Masses/Cards/LookOutTheWindow/\u1107\u1161\u11B7\u110A\u1165\u11AF\u1106\u1162.jpg"
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - Scenes
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e3b137e012ec34c35a6e35c36061efe1
+    m_Address: "Assets/Masses/Cards/LookOutTheWindow/\u1109\u1165\u11BC\u1110\u1161\u11AB\u1107\u1175\u11BE.png"
     m_ReadOnly: 0
     m_SerializedLabels:
     - Scenes
@@ -196,12 +214,6 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: f990ea43e819a4b49a7bdc23fb4c3a76
     m_Address: "Assets/Masses/Cards/NewMiracle/\u1101\u1169\u11BE\u110B\u1167\u1105\u1165\u1100\u1162.jpg"
-    m_ReadOnly: 0
-    m_SerializedLabels:
-    - Scenes
-    FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: fe533cf966e5e4b39b60fd5b2287169b
-    m_Address: "Assets/Masses/Cards/NewMiracle/\u110B\u1162\u1103\u1173\u11AF\u110B\u1165\u11AF\u1100\u116E\u11AF.jpg"
     m_ReadOnly: 0
     m_SerializedLabels:
     - Scenes

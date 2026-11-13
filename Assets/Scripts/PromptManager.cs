@@ -143,15 +143,19 @@ public class PromptManager : MonoBehaviour
                 return new Command(prompt.cardNums[0], 2, 0);
             case CommandType.셋쨋줄:
                 return new Command(prompt.cardNums[0], 3, 0);;
-            case CommandType.위에서밑으로쫘르륵:
+            case CommandType.둘쨋줄셋쨋줄:
+                return new RowsCommand(prompt.cardNums[0], 0, 2, 3);
+            case CommandType.윗줄부터한줄씩펼친다:
                 return new ChainCommand(prompt.cardNums[0], 0, 0, 1, false);
-            case CommandType.위에서밑으로천천히쫘르륵:
+            case CommandType.윗줄부터한줄씩천천히펼친다:
                 return new ChainCommand(prompt.cardNums[0], 0, 0, 2, false);
-            case CommandType.밑에서위로쫘르륵:
+            case CommandType.윗줄부터한줄씩빠르게펼친다:
+                return new ChainCommand(prompt.cardNums[0], 0, 0, 0.5f, false);
+            case CommandType.밑에서위로펼친다:
                 return new ChainCommand(prompt.cardNums[0], 0, 0, 1, true);
-            case CommandType.밑에서위로천천히쫘르륵:
+            case CommandType.밑에서위로천천히펼친다:
                 return new ChainCommand(prompt.cardNums[0], 0, 0, 2, true);
-            case CommandType.밑에서위로빠르게쫘르륵:
+            case CommandType.밑에서위로빠르게펼친다:
                 return new ChainCommand(prompt.cardNums[0], 0, 0, 0.5f, true);
             case CommandType.카드박수:
                 return new ClapCommand(prompt.cardNums[0], 0, 0);

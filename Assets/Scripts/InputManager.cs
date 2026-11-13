@@ -11,21 +11,41 @@ public class InputManager : MonoBehaviour
     public event Action<int> OnSongSelected;
     // 누른 가사의 박. GameManager가 받아 시점을 옮긴다
     public event Action<int> OnLyricSelected;
+    // 곡 선택으로 돌아가기 버튼을 누르거나 Esc를 눌렀다
+    public event Action OnBackSelected;
+
+    // 카메라를 좌우로 돌리는 입력. 왼쪽(←, A) -1, 오른쪽(→, D) +1. StageLook이 읽는다
+    public float OrbitInput { get; private set; }
 
     private void Update()
     {
         if (TryGetPress(out Vector2 position))
         {
-            if (uiManager.TryGetSong(position, out int song))
+            if (uiManager.IsOverBack(position))
+                OnBackSelected?.Invoke();
+            else if (uiManager.TryGetSong(position, out int song))
                 OnSongSelected?.Invoke(song);
             else if (uiManager.TryGetLyricBeat(position, out int beat))
                 OnLyricSelected?.Invoke(beat);
+        }
+
+        Keyboard keyboard = Keyboard.current;
+        OrbitInput = 0f;
+        if (keyboard != null)
+        {
+            if (keyboard.leftArrowKey.isPressed || keyboard.aKey.isPressed) OrbitInput -= 1f;
+            if (keyboard.rightArrowKey.isPressed || keyboard.dKey.isPressed) OrbitInput += 1f;
+            if (keyboard.escapeKey.wasPressedThisFrame)
+                OnBackSelected?.Invoke();
         }
 
         // 가사 위에서 휠을 굴리면 가사 목록을 넘긴다
         Mouse mouse = Mouse.current;
         if (mouse != null)
         {
+            // 마우스가 올라간 곡 버튼, 가사를 밝힌다
+            uiManager.SetPointer(mouse.position.ReadValue());
+
             float wheel = mouse.scroll.ReadValue().y;
             if (wheel != 0f && uiManager.IsOverLyrics(mouse.position.ReadValue()))
                 uiManager.Scroll(-Mathf.Sign(wheel));

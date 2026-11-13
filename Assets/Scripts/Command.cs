@@ -32,6 +32,25 @@ public class Command
         child.OpenCard(cardNum);
     }
 }
+// 여러 줄을 함께 바꾼다. Command.row는 한 줄만 고를 수 있으므로 row = 0(전체)으로 받아 여기서 거른다
+public class RowsCommand : Command
+{
+    private int[] rows; // Command.row와 같은 기준. 1: up, 2: midd, 3: down
+    public RowsCommand(int s, int c, params int[] rs) : base(s,0,c)
+    {
+        rows = rs;
+    }
+    public override void OpenCard(CommandManager manager, ChildBehavior[] children)
+    {
+        Finish(children);
+    }
+    public override void Finish(ChildBehavior[] children)
+    {
+        foreach (var child in children)
+            if (rows.Contains(child.Row + 1))
+                child.OpenCard(cardNum);
+    }
+}
 public class BlinkCommand : Command
 {
     private float blinkInterval; // 단위는 한 박

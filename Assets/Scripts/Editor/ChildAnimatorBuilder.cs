@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Linq;
 using UnityEditor;
 using UnityEditor.Animations;
@@ -19,18 +20,36 @@ public static class ChildAnimatorBuilder
     private static readonly string[] UpperBodyStates = { "UpperBody_Clap", "UpperBody_Bend" };
     // UpperBody 레이어가 덮어쓰는 뼈. 이 경로와 그 아래 뼈들(가슴, 목, 머리, 팔)만 움직인다
     private const string UpperBodyRootPath = "Child_Rig/root/hips/spine";
+    // Attention 레이어: 카드를 접었을 때 팔만 차렷 자세로 덮어쓴다. 상태 이름 = 클립 이름(Child_Rig|UpperBody_Attention)
+    private const string AttentionLayerName = "Attention";
+    private const string AttentionState = "UpperBody_Attention";
+    // Attention 레이어가 덮어쓰는 뼈. 양쪽 어깨와 그 아래(팔, 손)
+    private static readonly string[] ArmRootPaths =
+    {
+        "Child_Rig/root/hips/spine/chest/shoulder.L",
+        "Child_Rig/root/hips/spine/chest/shoulder.R",
+    };
 
     static ChildAnimatorBuilder()
     {
-        EditorApplication.delayCall += () =>
-        {
-            FixClipRanges();
-            // Controller가 없거나 UpperBody 레이어에 빠진 상태가 있으면 다시 만든다
-            AnimatorController controller = AssetDatabase.LoadAssetAtPath<AnimatorController>(ControllerPath);
-            AnimatorControllerLayer upperBody = controller == null ? null : controller.layers.FirstOrDefault(layer => layer.name == UpperBodyLayerName);
-            if (upperBody == null || !UpperBodyStates.All(name => upperBody.stateMachine.states.Any(s => s.state.name == name)))
-                Build();
-        };
+        EditorApplication.delayCall += EnsureBuilt;
+    }
+
+    // 클립 범위를 고치고, Controller가 없거나 빠진 레이어·상태·클립이 있으면 다시 만든다
+    private static void EnsureBuilt()
+    {
+        FixClipRanges();
+
+        AnimatorController controller = AssetDatabase.LoadAssetAtPath<AnimatorController>(ControllerPath);
+        if (controller == null || !HasStates(controller, UpperBodyLayerName, UpperBodyStates) || !HasStates(controller, AttentionLayerName, new[] { AttentionState }))
+            Build();
+    }
+
+    // layerName 레이어에 stateNames 상태가 모두 있고 클립도 연결되어 있는지
+    private static bool HasStates(AnimatorController controller, string layerName, string[] stateNames)
+    {
+        AnimatorControllerLayer layer = controller.layers.FirstOrDefault(l => l.name == layerName);
+        return layer != null && stateNames.All(name => layer.stateMachine.states.Any(s => s.state.name == name && s.state.motion != null));
     }
 
     // FBX를 새로 덮어쓰면 clipAnimations가 비워지므로, 임포트될 때마다 다시 고친다
@@ -39,28 +58,37 @@ public static class ChildAnimatorBuilder
         private static void OnPostprocessAllAssets(string[] importedAssets, string[] deletedAssets, string[] movedAssets, string[] movedFromAssetPaths)
         {
             if (importedAssets.Contains(ModelPath))
-                EditorApplication.delayCall += FixClipRanges;
+                EditorApplication.delayCall += EnsureBuilt;
         }
     }
 
     // Blender는 포즈를 1프레임짜리 take로 내보내는데, Unity 기본 클립 범위는 0-0프레임이라 커브가 없는 빈 클립이 된다
     // 클립 범위를 0-1프레임으로 늘려 다시 임포트한다. 클립 이름은 그대로라 Controller의 참조도 유지된다
+    // 클립 목록을 한 번 저장한 뒤에는 FBX에 새로 생긴 take가 저절로 들어오지 않으므로, 빠진 take도 함께 더한다
     private static void FixClipRanges()
     {
         ModelImporter importer = AssetImporter.GetAtPath(ModelPath) as ModelImporter;
-        if (importer == null || importer.clipAnimations.Length > 0) return;
+        if (importer == null) return;
 
-        ModelImporterClipAnimation[] clipAnimations = importer.defaultClipAnimations;
-        if (!clipAnimations.Any(clip => clip.lastFrame <= clip.firstFrame)) return;
-
+        List<ModelImporterClipAnimation> clipAnimations = importer.clipAnimations.ToList();
+        bool changed = false;
+        foreach (ModelImporterClipAnimation take in importer.defaultClipAnimations)
+        {
+            if (clipAnimations.Any(clip => clip.takeName == take.takeName)) continue;
+            clipAnimations.Add(take);
+            changed = true;
+        }
         foreach (ModelImporterClipAnimation clip in clipAnimations)
         {
-            if (clip.lastFrame <= clip.firstFrame)
-                clip.lastFrame = clip.firstFrame + 1f;
+            if (clip.lastFrame > clip.firstFrame) continue;
+            clip.lastFrame = clip.firstFrame + 1f;
+            changed = true;
         }
-        importer.clipAnimations = clipAnimations;
+        if (!changed) return;
+
+        importer.clipAnimations = clipAnimations.ToArray();
         importer.SaveAndReimport();
-        Debug.Log($"[ChildAnimatorBuilder] Extended zero-length clips in {ModelPath}");
+        Debug.Log($"[ChildAnimatorBuilder] Updated clip list of {ModelPath}");
     }
 
     [MenuItem("Tools/Build Child Animator")]
@@ -102,6 +130,8 @@ public static class ChildAnimatorBuilder
         controller.AddLayer(cardLayer);
         AddStates(cardLayer.stateMachine, clips, "Card_Pose_", "Card|Card_Pose_");
 
+        // 레이어 순서는 ChildBehavior의 레이어 번호와 같다. 박수·꺾기가 차렷보다 위에 와야 접은 채로도 박수를 칠 수 있다
+        AddAttentionLayer(controller, clips);
         AddUpperBodyLayer(controller, clips);
 
         EditorUtility.SetDirty(controller);
@@ -124,6 +154,42 @@ public static class ChildAnimatorBuilder
             if (i == 0)
                 stateMachine.defaultState = state;
         }
+    }
+
+    // Attention 레이어: 팔만 차렷 자세(UpperBody_Attention)로 덮어쓴다
+    // 기본 Weight는 0이고, ChildBehavior가 카드를 접은 동안 1로 올린다
+    private static void AddAttentionLayer(AnimatorController controller, AnimationClip[] clips)
+    {
+        AvatarMask mask = new AvatarMask { name = "ArmMask" };
+        GameObject model = AssetDatabase.LoadAssetAtPath<GameObject>(ModelPath);
+        mask.AddTransformPath(model.transform);
+        for (int i = 0; i < mask.transformCount; i++)
+        {
+            string path = mask.GetTransformPath(i);
+            mask.SetTransformActive(i, ArmRootPaths.Any(root => path == root || path.StartsWith(root + "/")));
+        }
+        AssetDatabase.AddObjectToAsset(mask, controller);
+
+        AnimatorControllerLayer layer = new AnimatorControllerLayer
+        {
+            name = AttentionLayerName,
+            defaultWeight = 0f,
+            avatarMask = mask,
+            stateMachine = new AnimatorStateMachine { name = AttentionLayerName, hideFlags = HideFlags.HideInHierarchy },
+        };
+        AssetDatabase.AddObjectToAsset(layer.stateMachine, controller);
+        controller.AddLayer(layer);
+
+        string clipName = "Child_Rig|" + AttentionState;
+        AnimationClip clip = clips.FirstOrDefault(c => c.name == clipName);
+        if (clip == null)
+            Debug.LogError($"[ChildAnimatorBuilder] No clip '{clipName}' in {ModelPath}.");
+
+        // 자세 하나뿐이라 늘 이 상태에 머물고, 보이는 정도는 레이어 Weight로 정한다
+        AnimatorState state = layer.stateMachine.AddState(AttentionState, new Vector3(300f, 0f, 0f));
+        state.motion = clip;
+        state.writeDefaultValues = false;
+        layer.stateMachine.defaultState = state;
     }
 
     // UpperBody 레이어: UpperBody_Clap, UpperBody_Bend. 박수 클립은 다리가 무릎 꿇은 자세로 고정되어 있어 상체만 덮어쓰도록 마스크를 씌운다

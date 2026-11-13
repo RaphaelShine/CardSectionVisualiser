@@ -43,6 +43,8 @@ public class Metronome : MonoBehaviour
 
     // 노래 재생 위치(초)
     public float SongTime => audioSource.clip == null ? 0f : (float)audioSource.timeSamples / audioSource.clip.frequency;
+    // 노래 전체 길이(초)
+    public float SongLength => audioSource.clip == null ? 0f : audioSource.clip.length;
     // 현재 박 위치. 소수부는 박 사이의 진행도
     public float BeatPosition => (SongTime - firstBeatOffset) / SecondsPerBeat;
     public int CurrentBeat => Mathf.FloorToInt(BeatPosition);

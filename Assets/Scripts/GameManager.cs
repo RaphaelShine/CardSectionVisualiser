@@ -19,9 +19,15 @@ public class GameManager : MonoBehaviour
 
     void Start()
     {
+        // 에디터는 스크립트를 다시 컴파일할 때 Song 같은 Serializable 필드를 빈 객체로 채운다
+        // 씬을 다시 읽지 않는 Enter Play Mode 설정에서는 그 값이 남아 곡을 고를 수 없게 되므로 비워 둔다
+        CurrentSong = null;
+        CurrentBeat = -1;
+
         metronome.OnBeat += OnBeat;
         inputManager.OnLyricSelected += MoveToBeat;
         inputManager.OnSongSelected += SelectSong;
+        inputManager.OnBackSelected += ReturnToSelection;
 
         // 곡을 고르면 SelectSong이 그 곡의 프롬프트와 카드를 읽는다
         uiManager.ShowSongSelection(songs);
@@ -36,7 +42,7 @@ public class GameManager : MonoBehaviour
         uiManager.HideSongSelection();
 
         promptManager.Load(CurrentSong.prompt);
-        uiManager.ShowLyrics();
+        uiManager.ShowLyrics(CurrentSong.name);
         metronome.SetSong(CurrentSong);
 
         // 카드 조각과 Child가 모두 준비된 뒤에 노래를 시작한다
@@ -44,6 +50,28 @@ public class GameManager : MonoBehaviour
         summonManager.OnSummoned += TryPlay;
         divisionManager.Divide(CurrentSong.name, promptManager.GetUsedCardNums());
         TryPlay();
+    }
+
+    // 재생을 멈추고 곡 선택 화면으로 돌아간다. 카드 이미지는 내려놓고 Child는 그대로 둔다
+    public void ReturnToSelection()
+    {
+        if (CurrentSong == null) return;
+
+        divisionManager.OnDivided -= TryPlay;
+        summonManager.OnSummoned -= TryPlay;
+        commandManager.StopCommands();
+        metronome.Stop();
+
+        // 이미지를 내려놓으면 카드에 그릴 것이 없으므로 카드를 숨긴다. 다음 곡의 첫 장면에서 다시 보인다
+        foreach (ChildBehavior child in summonManager.Children)
+            child.OpenCard((int)CardName.접기);
+        divisionManager.Release();
+
+        CurrentSong = null;
+        CurrentBeat = -1;
+        uiManager.HideLyrics();
+        uiManager.ShowSongSelection(songs);
+        inputManager.OnSongSelected += SelectSong;
     }
 
     private void TryPlay()
@@ -67,6 +95,7 @@ public class GameManager : MonoBehaviour
         {
             inputManager.OnLyricSelected -= MoveToBeat;
             inputManager.OnSongSelected -= SelectSong;
+            inputManager.OnBackSelected -= ReturnToSelection;
         }
     }
 
