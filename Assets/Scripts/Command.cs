@@ -96,21 +96,22 @@ public class LyricCommand : Command
     }
     public override void OpenCard(CommandManager manager, ChildBehavior[] children)
     {
-        for (int r=0; r<3; r++)
+        int rows = CardSprites.Rows, cols = CardSprites.Columns;
+        for (int r=0; r<rows; r++)
         {
             if (lyricRow == r)
             {
-                for (int c=0; c<4; c++)
+                for (int c=0; c<cols; c++)
                 {
-                    float restFor = restInterval / 4 * c;
-                    manager.StartCoroutine(RestAWhile(lyricScene, restFor, children[r*4+c]));
+                    float restFor = restInterval / cols * c;
+                    manager.StartCoroutine(RestAWhile(lyricScene, restFor, children[r*cols+c]));
                 }
             }
             else
             {
-                for (int c=0; c<4; c++)
+                for (int c=0; c<cols; c++)
                 {
-                    children[r*4+c].OpenCard(cardNum);
+                    children[r*cols+c].OpenCard(cardNum);
                 }
             }
         }
@@ -145,14 +146,14 @@ public class ChainCommand : Command
     }
     public override void OpenCard(CommandManager manager, ChildBehavior[] children)
     {
-        if (isReverse)
-            children.Reverse();
-        for (int r=0; r<3; r++)
+        int rows = CardSprites.Rows, cols = CardSprites.Columns;
+        for (int r=0; r<rows; r++)
         {
-            float restFor = restInterval / 3 * r;
-            for (int c=0; c<4; c++)
+            // isReverse면 아랫줄부터
+            float restFor = restInterval / rows * (isReverse ? rows - 1 - r : r);
+            for (int c=0; c<cols; c++)
             {
-                manager.StartCoroutine(RestAWhile(restFor,children[r*4+c]));
+                manager.StartCoroutine(RestAWhile(restFor,children[r*cols+c]));
             }
         }
     }

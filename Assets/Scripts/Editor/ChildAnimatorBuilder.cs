@@ -36,12 +36,14 @@ public static class ChildAnimatorBuilder
     }
 
     // 클립 범위를 고치고, Controller가 없거나 빠진 레이어·상태·클립이 있으면 다시 만든다
+    // 상태의 motion이 살아 있어도 실행용 클립 목록(animationClips)이 비어 있으면 실행 중에 아무 클립도 재생되지 않으므로 다시 만든다
     private static void EnsureBuilt()
     {
         FixClipRanges();
 
         AnimatorController controller = AssetDatabase.LoadAssetAtPath<AnimatorController>(ControllerPath);
-        if (controller == null || !HasStates(controller, UpperBodyLayerName, UpperBodyStates) || !HasStates(controller, AttentionLayerName, new[] { AttentionState }))
+        if (controller == null || controller.animationClips.Length == 0
+            || !HasStates(controller, UpperBodyLayerName, UpperBodyStates) || !HasStates(controller, AttentionLayerName, new[] { AttentionState }))
             Build();
     }
 
@@ -52,13 +54,14 @@ public static class ChildAnimatorBuilder
         return layer != null && stateNames.All(name => layer.stateMachine.states.Any(s => s.state.name == name && s.state.motion != null));
     }
 
-    // FBX를 새로 덮어쓰면 clipAnimations가 비워지므로, 임포트될 때마다 다시 고친다
+    // FBX를 다시 임포트하면 클립 객체가 새로 만들어진다. fileID가 같아 상태의 motion은 그대로 보여도
+    // Controller의 실행용 클립 목록은 갱신되지 않아 모든 애니메이션이 멈추므로, 임포트될 때마다 Controller를 다시 채운다
     private class ModelPostprocessor : AssetPostprocessor
     {
         private static void OnPostprocessAllAssets(string[] importedAssets, string[] deletedAssets, string[] movedAssets, string[] movedFromAssetPaths)
         {
             if (importedAssets.Contains(ModelPath))
-                EditorApplication.delayCall += EnsureBuilt;
+                EditorApplication.delayCall += Build;
         }
     }
 

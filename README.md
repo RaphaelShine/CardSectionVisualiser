@@ -3,7 +3,7 @@
 
 ## features
 - 곡 선택 화면에서 곡을 고르면 노래, 가사, 카드섹션을 함께 재생
-- 장면 이미지를 3 by 4 카드 조각으로 나누어 Child 12명이 하나씩 들고 표현
+- 장면 이미지를 3 by 3 카드 조각으로 나누어 Child 9명이 하나씩 들고 표현
 - 줄마다 다른 자세 (윗줄 서기, 가운데 줄 무릎 꿇기, 아랫줄 앉기)
 - 노래 재생 위치를 기준으로 박을 세어, 박마다 프롬프트 텍스트의 한 줄을 실행
 - 화면 왼쪽 가사를 눌러 그 시점으로 이동, 휠로 가사 목록 스크롤
@@ -14,7 +14,7 @@
 ## 실행 흐름
 1. `GameManager`가 곡 선택 화면을 띄운다
 2. 곡을 고르면 `PromptManager`가 프롬프트 텍스트를 읽고, `Metronome`에 노래와 bpm을 넣는다
-3. `DivisionManager`가 그 곡의 카드 이미지를 3 by 4로 나누고, `SummonManager`가 Child 12명을 소환한다
+3. `DivisionManager`가 그 곡의 카드 이미지를 3 by 3으로 나누고, `SummonManager`가 Child 9명을 소환한다
 4. 둘 다 준비되면 노래를 시작한다
 5. `Metronome`이 새 박마다 `OnBeat`를 부르면 `GameManager.OnScene`이 그 박의 `Prompt`를 `Command`로 바꿔 `CommandManager`에 넘긴다
 6. `CommandManager`가 대상 Child를 골라 `Command`를 실행하고, 각 `ChildBehavior`가 자기 조각을 카드에 그린다
@@ -80,15 +80,15 @@ Assets/
 ├─ Scenes/
 │  └─ SampleScene.unity
 ├─ ScriptableObjects/
-│  └─ CardSprites.asset        // CardName 순서대로 장면마다 Sprites[3,4]
+│  └─ CardSprites.asset        // CardName 순서대로 장면마다 Sprites[3,3]
 ├─ Scripts/
 │  ├─ Editor/
 │  │  └─ ChildAnimatorBuilder.cs // CardChild.fbx 클립으로 ChildAnimator.controller 생성 (Tools > Build Child Animator)
-│  ├─ CardSprites.cs           // Scriptable Object Script. 장면별 3 by 4 조각 저장
+│  ├─ CardSprites.cs           // Scriptable Object Script. 장면별 3 by 3 조각 저장
 │  ├─ ChildBehavior.cs         // 격자 위치의 조각을 Card 메쉬에 그리기, row별 자세, (접기) 숨기기
 │  ├─ Command.cs               // Command와 BlinkCommand, LyricCommand, OffbeatCommand, ChainCommand, FlipCommand
 │  ├─ CommandManager.cs        // Command의 row, col로 대상 ChildBehavior를 골라 실행, 코루틴 실행·정지
-│  ├─ DivisionManager.cs       // 고른 곡의 Masses/Cards/ 이미지를 Addressables로 불러와 3 by 4로 나누어 CardSprites.asset에 저장
+│  ├─ DivisionManager.cs       // 고른 곡의 Masses/Cards/ 이미지를 Addressables로 불러와 3 by 3으로 나누어 CardSprites.asset에 저장
 │  ├─ GameManager.cs           // 곡 선택, 준비되면 재생, 박마다 OnScene으로 Prompt -> Command 실행, 시점 이동
 │  ├─ InputManager.cs          // 마우스·터치로 곡 버튼, 가사, 곡 선택 버튼 누르기. 휠로 가사 스크롤, 키보드로 카메라 회전
 │  ├─ Metronome.cs             // 노래 재생 위치로 박을 세어 OnBeat 발생. 시점 이동, 재생 속도
@@ -96,7 +96,7 @@ Assets/
 │  ├─ PromptManager.cs         // 텍스트 읽고 박에 맞는 Prompt를 Command로 변환
 │  ├─ Song.cs                  // 곡 하나의 이름, 프롬프트, 노래, bpm, 첫 박 위치
 │  ├─ StageLook.cs             // 화면 분위기. 시작할 때 Main Camera에 스스로 붙어 배경 그라데이션, 조명, 후처리, Child 색, 카메라 구도를 잡는다
-│  ├─ SummonManager.cs         // Models/CardChild를 3 by 4 격자로 소환, 자세에 맞춰 줄 높이 쌓기, ChildBehavior 목록 제공
+│  ├─ SummonManager.cs         // Models/CardChild를 3 by 3 격자로 소환, 자세에 맞춰 줄 높이 쌓기, ChildBehavior 목록 제공
 │  └─ UIManager.cs             // 곡 선택 화면, 화면 왼쪽 가사 목록과 현재 박 강조, 아래쪽 진행 막대
 ├─ Settings/
 │  └─ etc...

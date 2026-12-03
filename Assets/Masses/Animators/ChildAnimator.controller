@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1102 &-8056333958417944171
+--- !u!1102 &-8997934523512026842
 AnimatorState:
   serializedVersion: 6
   m_ObjectHideFlags: 1
@@ -26,299 +26,7 @@ AnimatorState:
   m_MirrorParameter: 
   m_CycleOffsetParameter: 
   m_TimeParameter: 
---- !u!1102 &-6694134465057967256
-AnimatorState:
-  serializedVersion: 6
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: Card_Pose_CardFace
-  m_Speed: 1
-  m_CycleOffset: 0
-  m_Transitions: []
-  m_StateMachineBehaviours: []
-  m_Position: {x: 50, y: 50, z: 0}
-  m_IKOnFeet: 0
-  m_WriteDefaultValues: 1
-  m_Mirror: 0
-  m_SpeedParameterActive: 0
-  m_MirrorParameterActive: 0
-  m_CycleOffsetParameterActive: 0
-  m_TimeParameterActive: 0
-  m_Motion: {fileID: 5493779230354183420, guid: 848b2fc9f30d64333933ca9343989e06, type: 3}
-  m_Tag: 
-  m_SpeedParameter: 
-  m_MirrorParameter: 
-  m_CycleOffsetParameter: 
-  m_TimeParameter: 
---- !u!1102 &-6587121912672388987
-AnimatorState:
-  serializedVersion: 6
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: UpperBody_Bend
-  m_Speed: 1
-  m_CycleOffset: 0
-  m_Transitions: []
-  m_StateMachineBehaviours: []
-  m_Position: {x: 50, y: 50, z: 0}
-  m_IKOnFeet: 0
-  m_WriteDefaultValues: 0
-  m_Mirror: 0
-  m_SpeedParameterActive: 0
-  m_MirrorParameterActive: 0
-  m_CycleOffsetParameterActive: 0
-  m_TimeParameterActive: 0
-  m_Motion: {fileID: -3080725830237936375, guid: 848b2fc9f30d64333933ca9343989e06, type: 3}
-  m_Tag: 
-  m_SpeedParameter: 
-  m_MirrorParameter: 
-  m_CycleOffsetParameter: 
-  m_TimeParameter: 
---- !u!1102 &-5477340616784189918
-AnimatorState:
-  serializedVersion: 6
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: Pose_CardFace
-  m_Speed: 1
-  m_CycleOffset: 0
-  m_Transitions: []
-  m_StateMachineBehaviours: []
-  m_Position: {x: 50, y: 50, z: 0}
-  m_IKOnFeet: 0
-  m_WriteDefaultValues: 1
-  m_Mirror: 0
-  m_SpeedParameterActive: 0
-  m_MirrorParameterActive: 0
-  m_CycleOffsetParameterActive: 0
-  m_TimeParameterActive: 0
-  m_Motion: {fileID: 1712251917323331365, guid: 848b2fc9f30d64333933ca9343989e06, type: 3}
-  m_Tag: 
-  m_SpeedParameter: 
-  m_MirrorParameter: 
-  m_CycleOffsetParameter: 
-  m_TimeParameter: 
---- !u!1102 &-4334307520394229042
-AnimatorState:
-  serializedVersion: 6
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: Pose_LongSit
-  m_Speed: 1
-  m_CycleOffset: 0
-  m_Transitions: []
-  m_StateMachineBehaviours: []
-  m_Position: {x: 50, y: 50, z: 0}
-  m_IKOnFeet: 0
-  m_WriteDefaultValues: 1
-  m_Mirror: 0
-  m_SpeedParameterActive: 0
-  m_MirrorParameterActive: 0
-  m_CycleOffsetParameterActive: 0
-  m_TimeParameterActive: 0
-  m_Motion: {fileID: 8823505728244385719, guid: 848b2fc9f30d64333933ca9343989e06, type: 3}
-  m_Tag: 
-  m_SpeedParameter: 
-  m_MirrorParameter: 
-  m_CycleOffsetParameter: 
-  m_TimeParameter: 
---- !u!319 &-4217039899579033393
-AvatarMask:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: UpperBodyMask
-  m_Mask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000u
-  m_Elements:
-  - m_Path: 
-    m_Weight: 0
-  - m_Path: Card
-    m_Weight: 0
-  - m_Path: Child
-    m_Weight: 0
-  - m_Path: Child_Rig
-    m_Weight: 0
-  - m_Path: Child_Rig/root
-    m_Weight: 0
-  - m_Path: Child_Rig/root/hips
-    m_Weight: 0
-  - m_Path: Child_Rig/root/hips/spine
-    m_Weight: 1
-  - m_Path: Child_Rig/root/hips/spine/chest
-    m_Weight: 1
-  - m_Path: Child_Rig/root/hips/spine/chest/neck
-    m_Weight: 1
-  - m_Path: Child_Rig/root/hips/spine/chest/neck/head
-    m_Weight: 1
-  - m_Path: Child_Rig/root/hips/spine/chest/neck/head/head_end
-    m_Weight: 1
-  - m_Path: Child_Rig/root/hips/spine/chest/shoulder.L
-    m_Weight: 1
-  - m_Path: Child_Rig/root/hips/spine/chest/shoulder.L/upper_arm.L
-    m_Weight: 1
-  - m_Path: Child_Rig/root/hips/spine/chest/shoulder.L/upper_arm.L/forearm.L
-    m_Weight: 1
-  - m_Path: Child_Rig/root/hips/spine/chest/shoulder.L/upper_arm.L/forearm.L/hand.L
-    m_Weight: 1
-  - m_Path: Child_Rig/root/hips/spine/chest/shoulder.L/upper_arm.L/forearm.L/hand.L/hand.L_end
-    m_Weight: 1
-  - m_Path: Child_Rig/root/hips/spine/chest/shoulder.R
-    m_Weight: 1
-  - m_Path: Child_Rig/root/hips/spine/chest/shoulder.R/upper_arm.R
-    m_Weight: 1
-  - m_Path: Child_Rig/root/hips/spine/chest/shoulder.R/upper_arm.R/forearm.R
-    m_Weight: 1
-  - m_Path: Child_Rig/root/hips/spine/chest/shoulder.R/upper_arm.R/forearm.R/hand.R
-    m_Weight: 1
-  - m_Path: Child_Rig/root/hips/spine/chest/shoulder.R/upper_arm.R/forearm.R/hand.R/hand.R_end
-    m_Weight: 1
-  - m_Path: Child_Rig/root/hips/thigh.L
-    m_Weight: 0
-  - m_Path: Child_Rig/root/hips/thigh.L/shin.L
-    m_Weight: 0
-  - m_Path: Child_Rig/root/hips/thigh.L/shin.L/foot.L
-    m_Weight: 0
-  - m_Path: Child_Rig/root/hips/thigh.L/shin.L/foot.L/foot.L_end
-    m_Weight: 0
-  - m_Path: Child_Rig/root/hips/thigh.R
-    m_Weight: 0
-  - m_Path: Child_Rig/root/hips/thigh.R/shin.R
-    m_Weight: 0
-  - m_Path: Child_Rig/root/hips/thigh.R/shin.R/foot.R
-    m_Weight: 0
-  - m_Path: Child_Rig/root/hips/thigh.R/shin.R/foot.R/foot.R_end
-    m_Weight: 0
---- !u!319 &-3734123144389700523
-AvatarMask:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: ArmMask
-  m_Mask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000u
-  m_Elements:
-  - m_Path: 
-    m_Weight: 0
-  - m_Path: Card
-    m_Weight: 0
-  - m_Path: Child
-    m_Weight: 0
-  - m_Path: Child_Rig
-    m_Weight: 0
-  - m_Path: Child_Rig/root
-    m_Weight: 0
-  - m_Path: Child_Rig/root/hips
-    m_Weight: 0
-  - m_Path: Child_Rig/root/hips/spine
-    m_Weight: 0
-  - m_Path: Child_Rig/root/hips/spine/chest
-    m_Weight: 0
-  - m_Path: Child_Rig/root/hips/spine/chest/neck
-    m_Weight: 0
-  - m_Path: Child_Rig/root/hips/spine/chest/neck/head
-    m_Weight: 0
-  - m_Path: Child_Rig/root/hips/spine/chest/neck/head/head_end
-    m_Weight: 0
-  - m_Path: Child_Rig/root/hips/spine/chest/shoulder.L
-    m_Weight: 1
-  - m_Path: Child_Rig/root/hips/spine/chest/shoulder.L/upper_arm.L
-    m_Weight: 1
-  - m_Path: Child_Rig/root/hips/spine/chest/shoulder.L/upper_arm.L/forearm.L
-    m_Weight: 1
-  - m_Path: Child_Rig/root/hips/spine/chest/shoulder.L/upper_arm.L/forearm.L/hand.L
-    m_Weight: 1
-  - m_Path: Child_Rig/root/hips/spine/chest/shoulder.L/upper_arm.L/forearm.L/hand.L/hand.L_end
-    m_Weight: 1
-  - m_Path: Child_Rig/root/hips/spine/chest/shoulder.R
-    m_Weight: 1
-  - m_Path: Child_Rig/root/hips/spine/chest/shoulder.R/upper_arm.R
-    m_Weight: 1
-  - m_Path: Child_Rig/root/hips/spine/chest/shoulder.R/upper_arm.R/forearm.R
-    m_Weight: 1
-  - m_Path: Child_Rig/root/hips/spine/chest/shoulder.R/upper_arm.R/forearm.R/hand.R
-    m_Weight: 1
-  - m_Path: Child_Rig/root/hips/spine/chest/shoulder.R/upper_arm.R/forearm.R/hand.R/hand.R_end
-    m_Weight: 1
-  - m_Path: Child_Rig/root/hips/thigh.L
-    m_Weight: 0
-  - m_Path: Child_Rig/root/hips/thigh.L/shin.L
-    m_Weight: 0
-  - m_Path: Child_Rig/root/hips/thigh.L/shin.L/foot.L
-    m_Weight: 0
-  - m_Path: Child_Rig/root/hips/thigh.L/shin.L/foot.L/foot.L_end
-    m_Weight: 0
-  - m_Path: Child_Rig/root/hips/thigh.R
-    m_Weight: 0
-  - m_Path: Child_Rig/root/hips/thigh.R/shin.R
-    m_Weight: 0
-  - m_Path: Child_Rig/root/hips/thigh.R/shin.R/foot.R
-    m_Weight: 0
-  - m_Path: Child_Rig/root/hips/thigh.R/shin.R/foot.R/foot.R_end
-    m_Weight: 0
---- !u!1102 &-3607614189306073237
-AnimatorState:
-  serializedVersion: 6
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: Empty
-  m_Speed: 1
-  m_CycleOffset: 0
-  m_Transitions: []
-  m_StateMachineBehaviours: []
-  m_Position: {x: 50, y: 50, z: 0}
-  m_IKOnFeet: 0
-  m_WriteDefaultValues: 0
-  m_Mirror: 0
-  m_SpeedParameterActive: 0
-  m_MirrorParameterActive: 0
-  m_CycleOffsetParameterActive: 0
-  m_TimeParameterActive: 0
-  m_Motion: {fileID: 0}
-  m_Tag: 
-  m_SpeedParameter: 
-  m_MirrorParameter: 
-  m_CycleOffsetParameter: 
-  m_TimeParameter: 
---- !u!1107 &-2894467259290986638
-AnimatorStateMachine:
-  serializedVersion: 7
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: Body
-  m_ChildStates:
-  - serializedVersion: 1
-    m_State: {fileID: -5477340616784189918}
-    m_Position: {x: 300, y: 0, z: 0}
-  - serializedVersion: 1
-    m_State: {fileID: 4559905420688444427}
-    m_Position: {x: 300, y: 60, z: 0}
-  - serializedVersion: 1
-    m_State: {fileID: -4334307520394229042}
-    m_Position: {x: 300, y: 120, z: 0}
-  m_ChildStateMachines: []
-  m_AnyStateTransitions: []
-  m_EntryTransitions: []
-  m_StateMachineTransitions: {}
-  m_StateMachineBehaviours: []
-  m_AnyStatePosition: {x: 50, y: 20, z: 0}
-  m_EntryPosition: {x: 50, y: 120, z: 0}
-  m_ExitPosition: {x: 800, y: 120, z: 0}
-  m_ParentStateMachinePosition: {x: 800, y: 20, z: 0}
-  m_DefaultState: {fileID: -5477340616784189918}
---- !u!1102 &-1234483854533730546
+--- !u!1102 &-7452312166592537539
 AnimatorState:
   serializedVersion: 6
   m_ObjectHideFlags: 1
@@ -344,73 +52,117 @@ AnimatorState:
   m_MirrorParameter: 
   m_CycleOffsetParameter: 
   m_TimeParameter: 
---- !u!91 &9100000
-AnimatorController:
+--- !u!319 &-7332212767934096005
+AvatarMask:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: ChildAnimator
-  serializedVersion: 6
-  m_AnimatorParameters: []
-  m_AnimatorLayers:
-  - serializedVersion: 5
-    m_Name: Body
-    m_StateMachine: {fileID: -2894467259290986638}
-    m_Mask: {fileID: 0}
-    m_Motions: []
-    m_Behaviours: []
-    m_BlendingMode: 0
-    m_SyncedLayerIndex: -1
-    m_DefaultWeight: 0
-    m_IKPass: 0
-    m_SyncedLayerAffectsTiming: 0
-    m_Controller: {fileID: 9100000}
-  - serializedVersion: 5
-    m_Name: Card
-    m_StateMachine: {fileID: 7952403447212536047}
-    m_Mask: {fileID: 0}
-    m_Motions: []
-    m_Behaviours: []
-    m_BlendingMode: 0
-    m_SyncedLayerIndex: -1
-    m_DefaultWeight: 1
-    m_IKPass: 0
-    m_SyncedLayerAffectsTiming: 0
-    m_Controller: {fileID: 9100000}
-  - serializedVersion: 5
-    m_Name: Attention
-    m_StateMachine: {fileID: 4879834879359062375}
-    m_Mask: {fileID: -3734123144389700523}
-    m_Motions: []
-    m_Behaviours: []
-    m_BlendingMode: 0
-    m_SyncedLayerIndex: -1
-    m_DefaultWeight: 0
-    m_IKPass: 0
-    m_SyncedLayerAffectsTiming: 0
-    m_Controller: {fileID: 9100000}
-  - serializedVersion: 5
-    m_Name: UpperBody
-    m_StateMachine: {fileID: 7159071090737853109}
-    m_Mask: {fileID: -4217039899579033393}
-    m_Motions: []
-    m_Behaviours: []
-    m_BlendingMode: 0
-    m_SyncedLayerIndex: -1
-    m_DefaultWeight: 0
-    m_IKPass: 0
-    m_SyncedLayerAffectsTiming: 0
-    m_Controller: {fileID: 9100000}
-  m_EvaluateTransitionsOnStart: 1
---- !u!1102 &4559905420688444427
+  m_Name: ArmMask
+  m_Mask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000u
+  m_Elements:
+  - m_Path: 
+    m_Weight: 0
+  - m_Path: Camera
+    m_Weight: 0
+  - m_Path: Card
+    m_Weight: 0
+  - m_Path: Child
+    m_Weight: 0
+  - m_Path: Child_Rig
+    m_Weight: 0
+  - m_Path: Child_Rig/root
+    m_Weight: 0
+  - m_Path: Child_Rig/root/hips
+    m_Weight: 0
+  - m_Path: Child_Rig/root/hips/spine
+    m_Weight: 0
+  - m_Path: Child_Rig/root/hips/spine/chest
+    m_Weight: 0
+  - m_Path: Child_Rig/root/hips/spine/chest/neck
+    m_Weight: 0
+  - m_Path: Child_Rig/root/hips/spine/chest/neck/head
+    m_Weight: 0
+  - m_Path: Child_Rig/root/hips/spine/chest/neck/head/head_end
+    m_Weight: 0
+  - m_Path: Child_Rig/root/hips/spine/chest/shoulder.L
+    m_Weight: 1
+  - m_Path: Child_Rig/root/hips/spine/chest/shoulder.L/upper_arm.L
+    m_Weight: 1
+  - m_Path: Child_Rig/root/hips/spine/chest/shoulder.L/upper_arm.L/forearm.L
+    m_Weight: 1
+  - m_Path: Child_Rig/root/hips/spine/chest/shoulder.L/upper_arm.L/forearm.L/hand.L
+    m_Weight: 1
+  - m_Path: Child_Rig/root/hips/spine/chest/shoulder.L/upper_arm.L/forearm.L/hand.L/hand.L_end
+    m_Weight: 1
+  - m_Path: Child_Rig/root/hips/spine/chest/shoulder.R
+    m_Weight: 1
+  - m_Path: Child_Rig/root/hips/spine/chest/shoulder.R/upper_arm.R
+    m_Weight: 1
+  - m_Path: Child_Rig/root/hips/spine/chest/shoulder.R/upper_arm.R/forearm.R
+    m_Weight: 1
+  - m_Path: Child_Rig/root/hips/spine/chest/shoulder.R/upper_arm.R/forearm.R/hand.R
+    m_Weight: 1
+  - m_Path: Child_Rig/root/hips/spine/chest/shoulder.R/upper_arm.R/forearm.R/hand.R/hand.R_end
+    m_Weight: 1
+  - m_Path: Child_Rig/root/hips/thigh.L
+    m_Weight: 0
+  - m_Path: Child_Rig/root/hips/thigh.L/shin.L
+    m_Weight: 0
+  - m_Path: Child_Rig/root/hips/thigh.L/shin.L/foot.L
+    m_Weight: 0
+  - m_Path: Child_Rig/root/hips/thigh.L/shin.L/foot.L/foot.L_end
+    m_Weight: 0
+  - m_Path: Child_Rig/root/hips/thigh.R
+    m_Weight: 0
+  - m_Path: Child_Rig/root/hips/thigh.R/shin.R
+    m_Weight: 0
+  - m_Path: Child_Rig/root/hips/thigh.R/shin.R/foot.R
+    m_Weight: 0
+  - m_Path: Child_Rig/root/hips/thigh.R/shin.R/foot.R/foot.R_end
+    m_Weight: 0
+  - m_Path: Child_Rig/root/IK_foot.L
+    m_Weight: 0
+  - m_Path: Child_Rig/root/IK_foot.L/IK_foot.L_end
+    m_Weight: 0
+  - m_Path: Child_Rig/root/IK_foot.R
+    m_Weight: 0
+  - m_Path: Child_Rig/root/IK_foot.R/IK_foot.R_end
+    m_Weight: 0
+  - m_Path: Child_Rig/root/IK_hand.L
+    m_Weight: 0
+  - m_Path: Child_Rig/root/IK_hand.L/IK_hand.L_end
+    m_Weight: 0
+  - m_Path: Child_Rig/root/IK_hand.R
+    m_Weight: 0
+  - m_Path: Child_Rig/root/IK_hand.R/IK_hand.R_end
+    m_Weight: 0
+  - m_Path: Child_Rig/root/pole_elbow.L
+    m_Weight: 0
+  - m_Path: Child_Rig/root/pole_elbow.L/pole_elbow.L_end
+    m_Weight: 0
+  - m_Path: Child_Rig/root/pole_elbow.R
+    m_Weight: 0
+  - m_Path: Child_Rig/root/pole_elbow.R/pole_elbow.R_end
+    m_Weight: 0
+  - m_Path: Child_Rig/root/pole_knee.L
+    m_Weight: 0
+  - m_Path: Child_Rig/root/pole_knee.L/pole_knee.L_end
+    m_Weight: 0
+  - m_Path: Child_Rig/root/pole_knee.R
+    m_Weight: 0
+  - m_Path: Child_Rig/root/pole_knee.R/pole_knee.R_end
+    m_Weight: 0
+  - m_Path: Light
+    m_Weight: 0
+--- !u!1102 &-6677381015174906360
 AnimatorState:
   serializedVersion: 6
   m_ObjectHideFlags: 1
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: Pose_Kneel
+  m_Name: Pose_CardFace
   m_Speed: 1
   m_CycleOffset: 0
   m_Transitions: []
@@ -423,20 +175,20 @@ AnimatorState:
   m_MirrorParameterActive: 0
   m_CycleOffsetParameterActive: 0
   m_TimeParameterActive: 0
-  m_Motion: {fileID: 5883389810534702881, guid: 848b2fc9f30d64333933ca9343989e06, type: 3}
+  m_Motion: {fileID: 1712251917323331365, guid: 848b2fc9f30d64333933ca9343989e06, type: 3}
   m_Tag: 
   m_SpeedParameter: 
   m_MirrorParameter: 
   m_CycleOffsetParameter: 
   m_TimeParameter: 
---- !u!1102 &4840630647380961809
+--- !u!1102 &-6644537064186036620
 AnimatorState:
   serializedVersion: 6
   m_ObjectHideFlags: 1
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: Card_Pose_LongSit
+  m_Name: Pose_LongSit
   m_Speed: 1
   m_CycleOffset: 0
   m_Transitions: []
@@ -449,63 +201,13 @@ AnimatorState:
   m_MirrorParameterActive: 0
   m_CycleOffsetParameterActive: 0
   m_TimeParameterActive: 0
-  m_Motion: {fileID: 4830004793913946897, guid: 848b2fc9f30d64333933ca9343989e06, type: 3}
+  m_Motion: {fileID: 8823505728244385719, guid: 848b2fc9f30d64333933ca9343989e06, type: 3}
   m_Tag: 
   m_SpeedParameter: 
   m_MirrorParameter: 
   m_CycleOffsetParameter: 
   m_TimeParameter: 
---- !u!1107 &4879834879359062375
-AnimatorStateMachine:
-  serializedVersion: 7
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: Attention
-  m_ChildStates:
-  - serializedVersion: 1
-    m_State: {fileID: -1234483854533730546}
-    m_Position: {x: 300, y: 0, z: 0}
-  m_ChildStateMachines: []
-  m_AnyStateTransitions: []
-  m_EntryTransitions: []
-  m_StateMachineTransitions: {}
-  m_StateMachineBehaviours: []
-  m_AnyStatePosition: {x: 50, y: 20, z: 0}
-  m_EntryPosition: {x: 50, y: 120, z: 0}
-  m_ExitPosition: {x: 800, y: 120, z: 0}
-  m_ParentStateMachinePosition: {x: 800, y: 20, z: 0}
-  m_DefaultState: {fileID: -1234483854533730546}
---- !u!1107 &7159071090737853109
-AnimatorStateMachine:
-  serializedVersion: 7
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: UpperBody
-  m_ChildStates:
-  - serializedVersion: 1
-    m_State: {fileID: -3607614189306073237}
-    m_Position: {x: 300, y: 0, z: 0}
-  - serializedVersion: 1
-    m_State: {fileID: 7281601746759053906}
-    m_Position: {x: 300, y: 60, z: 0}
-  - serializedVersion: 1
-    m_State: {fileID: -6587121912672388987}
-    m_Position: {x: 300, y: 120, z: 0}
-  m_ChildStateMachines: []
-  m_AnyStateTransitions: []
-  m_EntryTransitions: []
-  m_StateMachineTransitions: {}
-  m_StateMachineBehaviours: []
-  m_AnyStatePosition: {x: 50, y: 20, z: 0}
-  m_EntryPosition: {x: 50, y: 120, z: 0}
-  m_ExitPosition: {x: 800, y: 120, z: 0}
-  m_ParentStateMachinePosition: {x: 800, y: 20, z: 0}
-  m_DefaultState: {fileID: -3607614189306073237}
---- !u!1102 &7281601746759053906
+--- !u!1102 &-3851598463687202696
 AnimatorState:
   serializedVersion: 6
   m_ObjectHideFlags: 1
@@ -531,23 +233,49 @@ AnimatorState:
   m_MirrorParameter: 
   m_CycleOffsetParameter: 
   m_TimeParameter: 
---- !u!1107 &7952403447212536047
+--- !u!1102 &-3198202115910590230
+AnimatorState:
+  serializedVersion: 6
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Card_Pose_CardFace
+  m_Speed: 1
+  m_CycleOffset: 0
+  m_Transitions: []
+  m_StateMachineBehaviours: []
+  m_Position: {x: 50, y: 50, z: 0}
+  m_IKOnFeet: 0
+  m_WriteDefaultValues: 1
+  m_Mirror: 0
+  m_SpeedParameterActive: 0
+  m_MirrorParameterActive: 0
+  m_CycleOffsetParameterActive: 0
+  m_TimeParameterActive: 0
+  m_Motion: {fileID: 5493779230354183420, guid: 848b2fc9f30d64333933ca9343989e06, type: 3}
+  m_Tag: 
+  m_SpeedParameter: 
+  m_MirrorParameter: 
+  m_CycleOffsetParameter: 
+  m_TimeParameter: 
+--- !u!1107 &-1283472230410226276
 AnimatorStateMachine:
   serializedVersion: 7
   m_ObjectHideFlags: 1
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: Card
+  m_Name: UpperBody
   m_ChildStates:
   - serializedVersion: 1
-    m_State: {fileID: -6694134465057967256}
+    m_State: {fileID: 3627013981646097718}
     m_Position: {x: 300, y: 0, z: 0}
   - serializedVersion: 1
-    m_State: {fileID: -8056333958417944171}
+    m_State: {fileID: -3851598463687202696}
     m_Position: {x: 300, y: 60, z: 0}
   - serializedVersion: 1
-    m_State: {fileID: 4840630647380961809}
+    m_State: {fileID: 3553717377720373615}
     m_Position: {x: 300, y: 120, z: 0}
   m_ChildStateMachines: []
   m_AnyStateTransitions: []
@@ -558,4 +286,348 @@ AnimatorStateMachine:
   m_EntryPosition: {x: 50, y: 120, z: 0}
   m_ExitPosition: {x: 800, y: 120, z: 0}
   m_ParentStateMachinePosition: {x: 800, y: 20, z: 0}
-  m_DefaultState: {fileID: -6694134465057967256}
+  m_DefaultState: {fileID: 3627013981646097718}
+--- !u!1107 &-1127347245168722048
+AnimatorStateMachine:
+  serializedVersion: 7
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Card
+  m_ChildStates:
+  - serializedVersion: 1
+    m_State: {fileID: -3198202115910590230}
+    m_Position: {x: 300, y: 0, z: 0}
+  - serializedVersion: 1
+    m_State: {fileID: -8997934523512026842}
+    m_Position: {x: 300, y: 60, z: 0}
+  - serializedVersion: 1
+    m_State: {fileID: 3909182370233177795}
+    m_Position: {x: 300, y: 120, z: 0}
+  m_ChildStateMachines: []
+  m_AnyStateTransitions: []
+  m_EntryTransitions: []
+  m_StateMachineTransitions: {}
+  m_StateMachineBehaviours: []
+  m_AnyStatePosition: {x: 50, y: 20, z: 0}
+  m_EntryPosition: {x: 50, y: 120, z: 0}
+  m_ExitPosition: {x: 800, y: 120, z: 0}
+  m_ParentStateMachinePosition: {x: 800, y: 20, z: 0}
+  m_DefaultState: {fileID: -3198202115910590230}
+--- !u!91 &9100000
+AnimatorController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: ChildAnimator
+  serializedVersion: 6
+  m_AnimatorParameters: []
+  m_AnimatorLayers:
+  - serializedVersion: 5
+    m_Name: Body
+    m_StateMachine: {fileID: 5769613811906382142}
+    m_Mask: {fileID: 0}
+    m_Motions: []
+    m_Behaviours: []
+    m_BlendingMode: 0
+    m_SyncedLayerIndex: -1
+    m_DefaultWeight: 0
+    m_IKPass: 0
+    m_SyncedLayerAffectsTiming: 0
+    m_Controller: {fileID: 9100000}
+  - serializedVersion: 5
+    m_Name: Card
+    m_StateMachine: {fileID: -1127347245168722048}
+    m_Mask: {fileID: 0}
+    m_Motions: []
+    m_Behaviours: []
+    m_BlendingMode: 0
+    m_SyncedLayerIndex: -1
+    m_DefaultWeight: 1
+    m_IKPass: 0
+    m_SyncedLayerAffectsTiming: 0
+    m_Controller: {fileID: 9100000}
+  - serializedVersion: 5
+    m_Name: Attention
+    m_StateMachine: {fileID: 6667135759564638169}
+    m_Mask: {fileID: -7332212767934096005}
+    m_Motions: []
+    m_Behaviours: []
+    m_BlendingMode: 0
+    m_SyncedLayerIndex: -1
+    m_DefaultWeight: 0
+    m_IKPass: 0
+    m_SyncedLayerAffectsTiming: 0
+    m_Controller: {fileID: 9100000}
+  - serializedVersion: 5
+    m_Name: UpperBody
+    m_StateMachine: {fileID: -1283472230410226276}
+    m_Mask: {fileID: 5527168712116753650}
+    m_Motions: []
+    m_Behaviours: []
+    m_BlendingMode: 0
+    m_SyncedLayerIndex: -1
+    m_DefaultWeight: 0
+    m_IKPass: 0
+    m_SyncedLayerAffectsTiming: 0
+    m_Controller: {fileID: 9100000}
+  m_EvaluateTransitionsOnStart: 1
+--- !u!1102 &1831685356605133071
+AnimatorState:
+  serializedVersion: 6
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Pose_Kneel
+  m_Speed: 1
+  m_CycleOffset: 0
+  m_Transitions: []
+  m_StateMachineBehaviours: []
+  m_Position: {x: 50, y: 50, z: 0}
+  m_IKOnFeet: 0
+  m_WriteDefaultValues: 1
+  m_Mirror: 0
+  m_SpeedParameterActive: 0
+  m_MirrorParameterActive: 0
+  m_CycleOffsetParameterActive: 0
+  m_TimeParameterActive: 0
+  m_Motion: {fileID: 5883389810534702881, guid: 848b2fc9f30d64333933ca9343989e06, type: 3}
+  m_Tag: 
+  m_SpeedParameter: 
+  m_MirrorParameter: 
+  m_CycleOffsetParameter: 
+  m_TimeParameter: 
+--- !u!1102 &3553717377720373615
+AnimatorState:
+  serializedVersion: 6
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: UpperBody_Bend
+  m_Speed: 1
+  m_CycleOffset: 0
+  m_Transitions: []
+  m_StateMachineBehaviours: []
+  m_Position: {x: 50, y: 50, z: 0}
+  m_IKOnFeet: 0
+  m_WriteDefaultValues: 0
+  m_Mirror: 0
+  m_SpeedParameterActive: 0
+  m_MirrorParameterActive: 0
+  m_CycleOffsetParameterActive: 0
+  m_TimeParameterActive: 0
+  m_Motion: {fileID: -3080725830237936375, guid: 848b2fc9f30d64333933ca9343989e06, type: 3}
+  m_Tag: 
+  m_SpeedParameter: 
+  m_MirrorParameter: 
+  m_CycleOffsetParameter: 
+  m_TimeParameter: 
+--- !u!1102 &3627013981646097718
+AnimatorState:
+  serializedVersion: 6
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Empty
+  m_Speed: 1
+  m_CycleOffset: 0
+  m_Transitions: []
+  m_StateMachineBehaviours: []
+  m_Position: {x: 50, y: 50, z: 0}
+  m_IKOnFeet: 0
+  m_WriteDefaultValues: 0
+  m_Mirror: 0
+  m_SpeedParameterActive: 0
+  m_MirrorParameterActive: 0
+  m_CycleOffsetParameterActive: 0
+  m_TimeParameterActive: 0
+  m_Motion: {fileID: 0}
+  m_Tag: 
+  m_SpeedParameter: 
+  m_MirrorParameter: 
+  m_CycleOffsetParameter: 
+  m_TimeParameter: 
+--- !u!1102 &3909182370233177795
+AnimatorState:
+  serializedVersion: 6
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Card_Pose_LongSit
+  m_Speed: 1
+  m_CycleOffset: 0
+  m_Transitions: []
+  m_StateMachineBehaviours: []
+  m_Position: {x: 50, y: 50, z: 0}
+  m_IKOnFeet: 0
+  m_WriteDefaultValues: 1
+  m_Mirror: 0
+  m_SpeedParameterActive: 0
+  m_MirrorParameterActive: 0
+  m_CycleOffsetParameterActive: 0
+  m_TimeParameterActive: 0
+  m_Motion: {fileID: 4830004793913946897, guid: 848b2fc9f30d64333933ca9343989e06, type: 3}
+  m_Tag: 
+  m_SpeedParameter: 
+  m_MirrorParameter: 
+  m_CycleOffsetParameter: 
+  m_TimeParameter: 
+--- !u!319 &5527168712116753650
+AvatarMask:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: UpperBodyMask
+  m_Mask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000u
+  m_Elements:
+  - m_Path: 
+    m_Weight: 0
+  - m_Path: Camera
+    m_Weight: 0
+  - m_Path: Card
+    m_Weight: 0
+  - m_Path: Child
+    m_Weight: 0
+  - m_Path: Child_Rig
+    m_Weight: 0
+  - m_Path: Child_Rig/root
+    m_Weight: 0
+  - m_Path: Child_Rig/root/hips
+    m_Weight: 0
+  - m_Path: Child_Rig/root/hips/spine
+    m_Weight: 1
+  - m_Path: Child_Rig/root/hips/spine/chest
+    m_Weight: 1
+  - m_Path: Child_Rig/root/hips/spine/chest/neck
+    m_Weight: 1
+  - m_Path: Child_Rig/root/hips/spine/chest/neck/head
+    m_Weight: 1
+  - m_Path: Child_Rig/root/hips/spine/chest/neck/head/head_end
+    m_Weight: 1
+  - m_Path: Child_Rig/root/hips/spine/chest/shoulder.L
+    m_Weight: 1
+  - m_Path: Child_Rig/root/hips/spine/chest/shoulder.L/upper_arm.L
+    m_Weight: 1
+  - m_Path: Child_Rig/root/hips/spine/chest/shoulder.L/upper_arm.L/forearm.L
+    m_Weight: 1
+  - m_Path: Child_Rig/root/hips/spine/chest/shoulder.L/upper_arm.L/forearm.L/hand.L
+    m_Weight: 1
+  - m_Path: Child_Rig/root/hips/spine/chest/shoulder.L/upper_arm.L/forearm.L/hand.L/hand.L_end
+    m_Weight: 1
+  - m_Path: Child_Rig/root/hips/spine/chest/shoulder.R
+    m_Weight: 1
+  - m_Path: Child_Rig/root/hips/spine/chest/shoulder.R/upper_arm.R
+    m_Weight: 1
+  - m_Path: Child_Rig/root/hips/spine/chest/shoulder.R/upper_arm.R/forearm.R
+    m_Weight: 1
+  - m_Path: Child_Rig/root/hips/spine/chest/shoulder.R/upper_arm.R/forearm.R/hand.R
+    m_Weight: 1
+  - m_Path: Child_Rig/root/hips/spine/chest/shoulder.R/upper_arm.R/forearm.R/hand.R/hand.R_end
+    m_Weight: 1
+  - m_Path: Child_Rig/root/hips/thigh.L
+    m_Weight: 0
+  - m_Path: Child_Rig/root/hips/thigh.L/shin.L
+    m_Weight: 0
+  - m_Path: Child_Rig/root/hips/thigh.L/shin.L/foot.L
+    m_Weight: 0
+  - m_Path: Child_Rig/root/hips/thigh.L/shin.L/foot.L/foot.L_end
+    m_Weight: 0
+  - m_Path: Child_Rig/root/hips/thigh.R
+    m_Weight: 0
+  - m_Path: Child_Rig/root/hips/thigh.R/shin.R
+    m_Weight: 0
+  - m_Path: Child_Rig/root/hips/thigh.R/shin.R/foot.R
+    m_Weight: 0
+  - m_Path: Child_Rig/root/hips/thigh.R/shin.R/foot.R/foot.R_end
+    m_Weight: 0
+  - m_Path: Child_Rig/root/IK_foot.L
+    m_Weight: 0
+  - m_Path: Child_Rig/root/IK_foot.L/IK_foot.L_end
+    m_Weight: 0
+  - m_Path: Child_Rig/root/IK_foot.R
+    m_Weight: 0
+  - m_Path: Child_Rig/root/IK_foot.R/IK_foot.R_end
+    m_Weight: 0
+  - m_Path: Child_Rig/root/IK_hand.L
+    m_Weight: 0
+  - m_Path: Child_Rig/root/IK_hand.L/IK_hand.L_end
+    m_Weight: 0
+  - m_Path: Child_Rig/root/IK_hand.R
+    m_Weight: 0
+  - m_Path: Child_Rig/root/IK_hand.R/IK_hand.R_end
+    m_Weight: 0
+  - m_Path: Child_Rig/root/pole_elbow.L
+    m_Weight: 0
+  - m_Path: Child_Rig/root/pole_elbow.L/pole_elbow.L_end
+    m_Weight: 0
+  - m_Path: Child_Rig/root/pole_elbow.R
+    m_Weight: 0
+  - m_Path: Child_Rig/root/pole_elbow.R/pole_elbow.R_end
+    m_Weight: 0
+  - m_Path: Child_Rig/root/pole_knee.L
+    m_Weight: 0
+  - m_Path: Child_Rig/root/pole_knee.L/pole_knee.L_end
+    m_Weight: 0
+  - m_Path: Child_Rig/root/pole_knee.R
+    m_Weight: 0
+  - m_Path: Child_Rig/root/pole_knee.R/pole_knee.R_end
+    m_Weight: 0
+  - m_Path: Light
+    m_Weight: 0
+--- !u!1107 &5769613811906382142
+AnimatorStateMachine:
+  serializedVersion: 7
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Body
+  m_ChildStates:
+  - serializedVersion: 1
+    m_State: {fileID: -6677381015174906360}
+    m_Position: {x: 300, y: 0, z: 0}
+  - serializedVersion: 1
+    m_State: {fileID: 1831685356605133071}
+    m_Position: {x: 300, y: 60, z: 0}
+  - serializedVersion: 1
+    m_State: {fileID: -6644537064186036620}
+    m_Position: {x: 300, y: 120, z: 0}
+  m_ChildStateMachines: []
+  m_AnyStateTransitions: []
+  m_EntryTransitions: []
+  m_StateMachineTransitions: {}
+  m_StateMachineBehaviours: []
+  m_AnyStatePosition: {x: 50, y: 20, z: 0}
+  m_EntryPosition: {x: 50, y: 120, z: 0}
+  m_ExitPosition: {x: 800, y: 120, z: 0}
+  m_ParentStateMachinePosition: {x: 800, y: 20, z: 0}
+  m_DefaultState: {fileID: -6677381015174906360}
+--- !u!1107 &6667135759564638169
+AnimatorStateMachine:
+  serializedVersion: 7
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Attention
+  m_ChildStates:
+  - serializedVersion: 1
+    m_State: {fileID: -7452312166592537539}
+    m_Position: {x: 300, y: 0, z: 0}
+  m_ChildStateMachines: []
+  m_AnyStateTransitions: []
+  m_EntryTransitions: []
+  m_StateMachineTransitions: {}
+  m_StateMachineBehaviours: []
+  m_AnyStatePosition: {x: 50, y: 20, z: 0}
+  m_EntryPosition: {x: 50, y: 120, z: 0}
+  m_ExitPosition: {x: 800, y: 120, z: 0}
+  m_ParentStateMachinePosition: {x: 800, y: 20, z: 0}
+  m_DefaultState: {fileID: -7452312166592537539}

@@ -6,7 +6,7 @@ using UnityEngine;
 public class CardSprites : ScriptableObject
 {
     public const int Rows = 3;
-    public const int Columns = 4;
+    public const int Columns = 3;
 
     // 한 장면(원본 Sprite 하나)을 Rows * Columns 조각으로 나눈 결과
     // Unity는 2차원 배열을 직렬화하지 못하므로 row-major 1차원 배열로 저장한다
